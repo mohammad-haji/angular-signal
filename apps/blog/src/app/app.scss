@@ -1,0 +1,31 @@
+@import '../../../../styles/breakpoints';
+
+.header {
+  background-color: #e8eff5;
+  padding: 15px 7rem;
+  height: 60px;
+  @include respond-to(md) {
+    padding: 10px;
+    height: auto;
+  }
+
+  h2 {
+    @include respond-to(md) {
+      font-size: 18px;
+    }
+    span {
+      color: #802bb1;
+    }
+  }
+}
+
+.container {
+  margin: 3rem 15rem;
+  height: calc(100% - 200px);
+  padding: 16px;
+  border-radius: 10px;
+  @include respond-to(md) {
+    margin: 15px;
+    height: calc(100% - 92px);
+  }
+}

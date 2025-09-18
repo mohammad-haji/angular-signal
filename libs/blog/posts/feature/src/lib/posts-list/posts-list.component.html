@@ -1,0 +1,22 @@
+@if(state(); as postState){
+  @if (postState.loading) {
+    <p>Loading posts...</p>
+  } @else if(postState.error){
+    <p class="error">Error: {{ postState.error }}</p>
+  } @else {
+    <div>
+      <h4 class="title"> <mat-icon fontIcon="home"></mat-icon> Posts List</h4>
+      <lib-data-table
+        [data]="postState.posts"
+        [displayedColumns]="postState.displayColumns"
+        [length]="postState.totalItems"
+        [pageIndex]="postState.meta.pageIndex"
+        [pageSize]="postState.meta.pageSize"
+        [sortField]="postState.meta.sortField || ''"
+        [sortDirection]="postState.meta.sortDirection || ''"
+        (rowSelected)="onRowClick($event)"
+        (tableChanged)="onTableChanged($event)">
+      </lib-data-table>
+    </div>
+  }
+}

@@ -1,0 +1,30 @@
+@if (!post()) {
+<p>Post not found</p>
+} @else {
+<div class="title-back">
+  <button matIconButton (click)="onBackClick()">
+    <mat-icon fontIcon="arrow_back" class="back-icon"></mat-icon>
+  </button>
+  <h4 class="title">Post Details</h4>
+</div>
+<div class="post-detail-container">
+  <div class="detail-list">
+    <mat-list>
+      <mat-list-item
+        ><strong>{{ post()?.title }}</strong></mat-list-item
+      >
+      <mat-list-item>{{ post()?.content }}</mat-list-item>
+      <mat-list-item>Author: {{ post()?.author || 'Unknown' }}</mat-list-item>
+      <mat-list-item
+        >Created At: {{ (post()?.createdAt | date) || 'N/A' }}</mat-list-item
+      >
+    </mat-list>
+  </div>
+
+  <div class="comments">
+    @for(comment of postsState.comments(); track comment.id){
+    <lib-comment [title]="comment.title" [description]="comment.description" />
+    }
+  </div>
+</div>
+}
